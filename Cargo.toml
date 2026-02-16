@@ -1,0 +1,22 @@
+[package]
+name = "conmidi"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+midir = "0.10"
+wxdragon = "0.9.9"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+dirs = "6"
+
+# Windows: use XInput for background input (works without window focus)
+[target.'cfg(target_os = "windows")'.dependencies]
+gilrs = { version = "0.11", default-features = false, features = ["xinput"] }
+
+# Linux/macOS: use default backends (evdev / IOKit)
+[target.'cfg(not(target_os = "windows"))'.dependencies]
+gilrs = "0.11"
+
+[build-dependencies]
+embed-manifest = "1.5.0"
